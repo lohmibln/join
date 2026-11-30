@@ -5,6 +5,7 @@
     <div class="boardHeaderActions">
       <div class="searchBar">
         <input
+          #searchInput
           class="searchInput"
           type="search"
           name="boardSearch"
@@ -14,7 +15,9 @@
           aria-label="Search tasks"
         />
         <span class="searchSeparator" aria-hidden="true"></span>
-        <img class="searchIcon" src="assets/icons/search.svg" alt="" />
+        <button class="searchButton" type="button" aria-label="Search" (click)="searchInput.focus()">
+          <img src="assets/icons/search.svg" alt="" />
+        </button>
       </div>
 
       <button class="addTaskHeaderButton" type="button" aria-label="Add task" (click)="onAddTask('toDo')">
