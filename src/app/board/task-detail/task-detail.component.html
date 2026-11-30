@@ -4,7 +4,7 @@
       <img src="assets/icons/close.svg" alt="" />
     </button>
 
-    <div class="scroll" #scrollBox>
+    <div class="scroll" #scrollBox [class.viewMode]="!isEditing()">
       @if (isEditing()) {
         <app-task-edit-form [task]="task" (saved)="onTaskSaved($event)" />
       } @else {

@@ -1,0 +1,54 @@
+@use '../../../styles/variables' as *;
+
+// Read view: the overlay itself never scrolls. Title, description and the two lists
+// get their own scroll area and shrink first when the screen is low.
+.viewMode {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: hidden;
+
+  > .category,
+  > .infoRow.horizontal,
+  > .actions {
+    flex: none;
+  }
+
+  > .category {
+    align-self: flex-start;
+  }
+
+  // At most two lines, longer titles scroll.
+  > .title {
+    flex: none;
+    max-height: 2.4em;
+    overflow-y: auto;
+  }
+
+  // The description gives up its space first, the lists keep three rows as long as possible.
+  > .description {
+    flex: 0 10 auto;
+    min-height: 1.4em;
+    max-height: 5.6em;
+    overflow-y: auto;
+  }
+
+  > .infoRow:not(.horizontal) {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    min-height: 0;
+
+    .label {
+      flex: none;
+    }
+  }
+
+  .assignedList {
+    min-height: 42px;
+  }
+
+  .subtasks {
+    min-height: 32px;
+  }
+}

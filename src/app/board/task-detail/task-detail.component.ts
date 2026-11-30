@@ -13,6 +13,7 @@ import { TaskEditFormComponent } from './task-edit-form/task-edit-form.component
   styleUrls: [
     './task-detail.component.scss',
     './task-detail.actions.scss',
+    './task-detail.view.scss',
     './task-detail.responsive.scss',
   ],
 })
