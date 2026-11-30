@@ -149,8 +149,9 @@
   }
 }
 
+// The SVGs use a 32px artboard (Figma size), the drawn arrow is about 17px.
 .prio {
-  width: 20px;
-  height: 14px;
-  object-fit: contain;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
 }
