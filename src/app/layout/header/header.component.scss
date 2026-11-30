@@ -109,7 +109,8 @@
   }
 }
 
-.userMenuHelp {
+// Same specificity as `.userMenu > a`, otherwise the link stays visible on desktop.
+.userMenu > .userMenuHelp {
   display: none;
 }
 
@@ -119,7 +120,7 @@
     right: 16px;
   }
 
-  .userMenuHelp {
+  .userMenu > .userMenuHelp {
     display: block;
   }
 }

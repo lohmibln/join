@@ -28,7 +28,9 @@
   @if (menuOpen()) {
     <div class="menuBackdrop" (click)="closeMenu()"></div>
     <nav class="userMenu" role="menu">
-      <a class="userMenuHelp" routerLink="/help" role="menuitem" (click)="closeMenu()">Help</a>
+      @if (!isHelpPage) {
+        <a class="userMenuHelp" routerLink="/help" role="menuitem" (click)="closeMenu()">Help</a>
+      }
       <a routerLink="/legalNotice" role="menuitem" (click)="closeMenu()">Legal Notice</a>
       <a routerLink="/privacyPolicy" role="menuitem" (click)="closeMenu()">Privacy Policy</a>
       <button type="button" role="menuitem" (click)="logout()">Log out</button>
