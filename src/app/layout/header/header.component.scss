@@ -58,9 +58,10 @@
   font-size: $fSSec;
   font-weight: 700;
   cursor: pointer;
+  transition: background-color 125ms ease-in-out;
 
   &:hover {
-    background-color: #eef0f3;
+    background-color: #e2e2e2;
   }
 }
 
