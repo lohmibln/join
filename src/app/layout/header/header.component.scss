@@ -30,19 +30,19 @@
 .help {
   padding: 0;
   @include setFlex();
+  width: 40px;
+  height: 40px;
 
+  // SVG artboard is 32x32; the drawn (?) is ~20px — matches Figma at this size
   img {
-    width: 24px;
-    height: 24px;
+    width: 32px;
+    height: 32px;
+    transition: $stdTransition;
   }
 
-  .helpIconHover,
-  &:hover .helpIcon {
-    display: none;
-  }
-
-  &:hover .helpIconHover {
-    display: block;
+  &:hover img {
+    width: 40px;
+    height: 40px;
   }
 }
 
