@@ -3,7 +3,7 @@ import { BackButtonComponent } from '../shared/components/back-button/back-butto
 
 /** Provider details for the imprint. Fill in the real data before the submission. */
 const IMPRINT = {
-  names: ['Lucas [Nachname]', 'Berk [Nachname]', 'Tayfun Danabas', 'Hien [Nachname]'],
+  names: ['Lucas [Nachname]', 'Berk [Nachname]', 'Tayfun [Nachname]', 'Hien [Nachname]'],
   street: '[Straße Hausnummer]',
   city: '[PLZ Ort]',
   email: '[team-email@example.com]',
