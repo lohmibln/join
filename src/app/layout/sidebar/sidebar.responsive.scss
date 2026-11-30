@@ -1,4 +1,5 @@
 @use '../../../styles/variables' as *;
+@use '../../../styles/mixin' as *;
 
 @media (max-width: 1279px) {
   .sidebar {
@@ -37,6 +38,63 @@
     img {
       width: 32px;
       height: 32px;
+    }
+  }
+
+  // Logged out (Figma "External" mobile): Log In on the left, legal links on the right.
+  .loggedOut {
+    justify-content: space-between;
+    padding: 8px 16px;
+
+    .menu {
+      width: auto;
+    }
+
+    .menuLink {
+      flex: none;
+      width: 80px;
+    }
+
+    .legal {
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      gap: 4px;
+      margin: 0;
+      padding: 0;
+
+      a {
+        @include setFlex();
+        padding: 0 12px;
+        border-radius: 16px;
+        white-space: nowrap;
+
+        &:link,
+        &:visited {
+          color: #cdcdcd;
+        }
+
+        &:hover,
+        &.active {
+          color: $clrBaseBright;
+          background-color: $clrHighlight1Darker;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 399px) {
+  .loggedOut {
+    padding: 8px;
+
+    .menuLink {
+      width: 64px;
+    }
+
+    .legal a {
+      padding: 0 8px;
+      font-size: 14px;
     }
   }
 }

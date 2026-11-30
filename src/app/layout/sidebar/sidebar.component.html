@@ -1,4 +1,4 @@
-<nav class="sidebar">
+<nav class="sidebar" [class.loggedOut]="!authenticationService.isUserLoggedIn">
   <div class="logo">
     <img src="assets/img/logo-white.svg" alt="Join logo" />
   </div>
