@@ -8,7 +8,8 @@
     height: 80px;
     flex-direction: row;
     justify-content: center;
-    padding: 8px;
+    // Figma: 76px buttons, 2px from the top of the 80px bar, 16px side margin.
+    padding: 2px 16px;
   }
 
   .logo,
@@ -44,7 +45,8 @@
   // Logged out (Figma "External" mobile): Log In on the left, legal links on the right.
   .loggedOut {
     justify-content: space-between;
-    padding: 8px 16px;
+    // Same centered 480px area as the logged in menu on wider screens.
+    padding-inline: max(16px, calc((100% - 480px) / 2));
 
     .menu {
       width: auto;
@@ -53,13 +55,14 @@
     .menuLink {
       flex: none;
       width: 80px;
+      font-size: $fSTer;
     }
 
     .legal {
       display: flex;
       flex-direction: row;
       align-items: stretch;
-      gap: 4px;
+      gap: 0;
       margin: 0;
       padding: 0;
 
@@ -85,11 +88,16 @@
 }
 
 @media (max-width: 399px) {
+  .sidebar {
+    padding: 2px 8px;
+  }
+
   .loggedOut {
-    padding: 8px;
+    padding-inline: 8px;
 
     .menuLink {
       width: 64px;
+      font-size: 14px;
     }
 
     .legal a {
