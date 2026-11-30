@@ -9,9 +9,8 @@
 
   <h3 class="title">{{ task.title }}</h3>
 
-  @if (descriptionPreview) {
-    <p class="description">{{ descriptionPreview }}</p>
-  }
+  <!-- Description and subtask row always keep their space, so all cards have the same height. -->
+  <p class="description">{{ descriptionPreview }}</p>
 
   @if (subtaskProgress.total > 0) {
     <div
@@ -31,6 +30,8 @@
         >{{ subtaskProgress.done }}/{{ subtaskProgress.total }} Subtasks</span
       >
     </div>
+  } @else {
+    <div class="subtasks placeholder" aria-hidden="true"></div>
   }
 
   <div class="footer">
