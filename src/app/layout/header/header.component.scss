@@ -81,6 +81,8 @@
   flex-direction: column;
   min-width: 150px;
   padding: 8px 0;
+  // Keeps the hover background of the first and last item inside the round corners.
+  overflow: hidden;
   background-color: $clrHighlight1;
   border-top-left-radius: 20px;
   border-bottom-right-radius: 20px;
