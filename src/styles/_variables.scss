@@ -38,9 +38,3 @@ $fWDefault: 400;
 $fwDefaultInteractive: 400;
 
 $fSMobileDefault: 18px;
-
-// Widest the whole app gets. On wider screens it stays centered with empty space on both sides.
-$appMaxWidth: 1440px;
-// Space left of the centered app on wide screens (0 below $appMaxWidth). For fixed elements,
-// 100% is the width of the window.
-$appSideSpace: max(0px, calc((100% - #{$appMaxWidth}) / 2));
