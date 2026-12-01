@@ -12,6 +12,8 @@
   align-items: stretch;
   min-height: 100dvh;
   width: 100%;
+  // contentLimit stops the content at 1440px, the auto margins keep it in the middle.
+  margin: 0 auto;
 }
 
 .flex1 {
@@ -20,11 +22,16 @@
 }
 
 .withShell {
-  padding: 96px 0 0 232px;
+  padding: 96px 0 0;
+  // Leaves room for the sidebar and centers the content in the window once there is space.
+  // In a flex row, percent margins refer to the width of the whole main area.
+  margin-left: max(232px, calc((100% - 1440px) / 2));
+  margin-right: max(0px, calc((100% - 1440px) / 2));
 }
 
 @media (max-width: 1279px) {
   .withShell {
     padding: 80px 0 80px;
+    margin: 0;
   }
 }
