@@ -1,4 +1,4 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { inject, Injectable, NgZone, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { User } from '@supabase/supabase-js';
 import { buildNewContact } from '../utils/contact.utils';
@@ -14,6 +14,7 @@ type AuthErrorDetails = { message?: string; code?: string; status?: number };
 })
 export class AuthenticationService {
   private readonly router = inject(Router);
+  private readonly ngZone = inject(NgZone);
 
   isLoginAnimationPlayedOnce = false;
   isGreetingShown = false;
@@ -116,7 +117,16 @@ export class AuthenticationService {
     this.isUserLoggedIn = false;
     this.currentLoggedInUser = null;
     this.resetAuthError();
-    await this.router.navigate(['/']);
+    await this.openPage('/');
+  }
+
+  /**
+   * Navigates inside the Angular zone. Supabase can resolve outside of it,
+   * and pages opened from there would not update after clicks.
+   * @param path - Route to open.
+   */
+  private openPage(path: string): Promise<boolean> {
+    return this.ngZone.run(() => this.router.navigate([path]));
   }
 
   /**
@@ -178,7 +188,7 @@ export class AuthenticationService {
     this.isGreetingShown = false;
     this.currentLoggedInUser = user;
     this.resetAuthError();
-    await this.router.navigate(['/success']);
+    await this.openPage('/success');
   }
 
   /**
