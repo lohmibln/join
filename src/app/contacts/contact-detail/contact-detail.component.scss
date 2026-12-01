@@ -23,12 +23,13 @@
 }
 
 // The page content stops at 1440px, but like the header the name may use the free space
-// up to the right edge of the window. 945px = sidebar, list, page padding, avatar and gap
-// on the left (889px) plus 56px space on the right.
+// up to the right edge of the window. Left of the name are the centered content start
+// (at least the 232px sidebar) plus list, page padding, avatar and gap (657px), on the
+// right 56px space.
 @media (min-width: 1441px) {
   .name {
     width: max-content;
-    max-width: calc(100vw - 945px);
+    max-width: calc(100vw - 713px - max(232px, (100vw - 1440px) / 2));
   }
 }
 
