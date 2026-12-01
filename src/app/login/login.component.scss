@@ -3,7 +3,7 @@
 
 section {
   @include setFlex();
-  width: calc(100vw - 16px);
+  width: 100%;
   min-height: 500px;
   height: calc(100dvh - 200px - 100px);
   background-color: $clrBackground;
