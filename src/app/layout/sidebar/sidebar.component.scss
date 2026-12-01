@@ -4,7 +4,7 @@
 .sidebar {
   position: fixed;
   top: 0;
-  left: 0;
+  left: $appSideSpace;
   bottom: 0;
   width: 232px;
   z-index: 10;
