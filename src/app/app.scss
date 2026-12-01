@@ -1,5 +1,9 @@
+@use '../styles/variables' as *;
+
 .mainArea {
   width: 100%;
+  max-width: $appMaxWidth;
+  margin: 0 auto;
   display: flex;
   justify-content: flex-start;
   align-items: center;
